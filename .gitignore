@@ -1,0 +1,18 @@
+# Secrets (API keys)
+.env
+*.env
+
+# Frontend
+node_modules/
+dist/
+
+# Backend
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
