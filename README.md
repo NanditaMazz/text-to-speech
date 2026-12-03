@@ -4,19 +4,27 @@
 
 \## What this app does
 
-\[In 2-3 sentences, explain in your own words what a user can do with this app.]
+This is a web app that turns written text into spoken audio. The user types or pastes text, chooses a language and a voice, and clicks "Generate Speech". The app then plays the audio in the browser, and the user can also download it.
 
 
 
 \## How it works
 
-\[Explain in your own words the path of a request: React -> Spring Boot -> TTS provider -> back to React.]
+1\. The user enters text and picks a language and voice in the React frontend.
+
+2\. React sends this information to the Spring Boot backend as an HTTP request.
+
+3\. The backend checks that the input is valid, then asks the Text-to-Speech provider to create the audio.
+
+4\. The provider sends the audio back to the backend.
+
+5\. The backend sends the audio to React, which plays it in an audio player and offers a download button.
 
 
 
 \## Why the backend is needed
 
-\[One or two sentences: why can't React call the TTS provider directly?]
+React code runs in the user's browser, so anyone can read it. If the TTS API key were in React, someone could steal it and misuse it. The backend keeps the key secret, validates the input, and can limit abuse.
 
 
 
@@ -32,11 +40,11 @@
 
 \## Planned API endpoints
 
-\- POST /api/tts - \[what it receives and returns]
+\- POST /api/tts - receives the text, language and voice as JSON, and returns the generated audio (MP3).
 
-\- GET /api/voices - \[what it returns]
+\- GET /api/voices - returns the list of supported languages and the voices available for each.
 
-\- GET /api/health - \[what it returns]
+\- GET /api/health - returns a simple status to show that the backend is running.
 
 
 
