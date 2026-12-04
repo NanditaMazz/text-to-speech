@@ -44,8 +44,8 @@ function App() {
     }
     setError('')
     // The backend call will be added later (Day 7 and Day 11)
-    // console.log('Generate clicked:', { text, language, voice })
-    setAudioUrl('https://www.w3schools.com/html/horse.mp3')
+    console.log('Generate clicked:', { text, language, voice })
+    
   }
 
   return (
