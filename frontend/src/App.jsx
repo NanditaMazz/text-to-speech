@@ -6,7 +6,7 @@ import VoiceSelector from './components/VoiceSelector'
 import AudioPlayer from './components/AudioPlayer'
 import DownloadButton from './components/DownloadButton'
 import { VOICES } from './data/voices'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const MAX_CHARS = 500
 
@@ -18,12 +18,23 @@ function App() {
   const [voice, setVoice] = useState(voices['en-US'].voices[0])
   const [error, setError] = useState('')
   const [audioUrl, setAudioUrl] = useState('')
+  const [backendStatus, setBackendStatus] = useState('checking')
 
   function handleLanguageChange(e) {
     const newLanguage = e.target.value
     setLanguage(newLanguage)
     setVoice(voices[newLanguage].voices[0])
   }
+
+  useEffect(() => {
+    fetch('http://localhost:8080/api/health')
+      .then((response) => {
+        if (!response.ok) throw new Error('Bad response')
+          return response.json()
+        })
+      .then((data) => setBackendStatus(data.status === 'UP' ? 'connected' : 'error'))
+      .catch(() => setBackendStatus('error'))
+  }, [])
 
   function handleGenerate() {
     if (text.trim() === '') {
@@ -44,6 +55,14 @@ function App() {
         <h1 className="text-center text-4xl font-semibold text-rose-400">
           Text to Speech ✨
         </h1>
+
+          <p className="mt-2 text-center text-sm text-rose-300">
+            Backend:{' '}
+            {backendStatus === 'checking' && 'checking...'}
+            {backendStatus === 'connected' && 'connected ✅'}
+            {backendStatus === 'error' && 'not reachable ❌'}
+          </p>
+          
         <TextInput text={text} onChange={setText} maxChars={MAX_CHARS} />
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <LanguageSelector
