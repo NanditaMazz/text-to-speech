@@ -4,7 +4,7 @@ function DownloadButton({ audioUrl }) {
       {audioUrl ? (
         <a
           href={audioUrl}
-          download="speech.mp3"
+          download="speech.wav"
           className="rounded-xl border border-rose-200 bg-amber-50 px-5 py-2 text-gray-700 shadow-sm hover:bg-rose-50"
         >
           ⬇ Download Audio ♡

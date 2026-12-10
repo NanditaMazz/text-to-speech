@@ -10,8 +10,17 @@ import { useState, useEffect } from 'react'
 
 const MAX_CHARS = 500
 
+function listToMap(list) {
+  const map = {}
+  list.forEach((lang) => {
+    map[lang.code] = { label: lang.label, voices: lang.voices }
+  })
+  return map
+}
+
 function App() {
-  const [voices] = useState(VOICES)
+  const [voices, setVoices] = useState(VOICES)
+  //const [voices] = useState(VOICES)
   const [text, setText] = useState('')
 
   const [language, setLanguage] = useState('en-US')
@@ -19,6 +28,7 @@ function App() {
   const [error, setError] = useState('')
   const [audioUrl, setAudioUrl] = useState('')
   const [backendStatus, setBackendStatus] = useState('checking')
+  const [loading, setLoading] = useState(false)
 
   function handleLanguageChange(e) {
     const newLanguage = e.target.value
@@ -36,19 +46,64 @@ function App() {
       .catch(() => setBackendStatus('error'))
   }, [])
 
-  function handleGenerate() {
-    if (text.trim() === '') {
-      setError('Please enter some text to generate speech.')
-      return
-    }
-    if (text.length > MAX_CHARS) {
-      setError(`Text must be at most ${MAX_CHARS} characters.`)
-      return
-    }
-    setError('')
-    // The backend call will be added later (Day 7 and Day 11)
-    console.log('Generate clicked:', { text, language, voice })
+  useEffect(() => {
+    fetch('http://localhost:8080/api/voices')
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load voices')
+        return response.json()
+      })
+      .then((list) => setVoices(listToMap(list)))
+      .catch(() => setError('Could not load voices from the server. Using the default list.'))
+  }, [])
+
+  async function handleGenerate() {
+  // remove any previous audio first, so stale audio never stays active
+  if (audioUrl) URL.revokeObjectURL(audioUrl)
+  setAudioUrl('')
+
+  if (text.trim() === '') {
+    setError('Please enter some text to generate speech.')
+    return
   }
+  if (text.length > MAX_CHARS) {
+    setError(`Text must be at most ${MAX_CHARS} characters.`)
+    return
+  }
+
+  setError('')
+  setLoading(true)
+
+  try {
+    const response = await fetch('http://localhost:8080/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, language, voice }),
+    })
+
+    if (!response.ok) {
+      let message = 'Something went wrong. Please try again.'
+      try {
+        const err = await response.json()
+        if (err.message) message = err.message
+      } catch {
+        // the error body was not JSON, keep the default message
+      }
+      throw new Error(message)
+    }
+
+    const blob = await response.blob()
+    setAudioUrl(URL.createObjectURL(blob))
+  } catch (e) {
+    if (e instanceof TypeError) {
+      setError('Cannot reach the server. Please check that the backend is running.')
+    } else {
+      setError(e.message)
+    }
+  } finally {
+    setLoading(false)
+  }
+}
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-pink-50 to-purple-100 flex justify-center px-4 py-10">
       <div className="w-full max-w-2xl">
@@ -77,7 +132,7 @@ function App() {
           />     
         </div>
 
-        <GenerateButton onClick={handleGenerate} />
+        <GenerateButton onClick={handleGenerate} loading={loading} />
         <ErrorMessage message={error} />
         <AudioPlayer src={audioUrl} />
         <DownloadButton audioUrl={audioUrl} />
