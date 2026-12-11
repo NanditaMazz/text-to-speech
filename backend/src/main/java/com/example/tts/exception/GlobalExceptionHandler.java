@@ -55,6 +55,14 @@ public class GlobalExceptionHandler {
                 .body(ApiError.of("HTTP method not allowed for this endpoint"));
     }
 
+    // The speech engine is missing, crashed or timed out
+    @ExceptionHandler(TtsUnavailableException.class)
+    public ResponseEntity<ApiError> handleTtsUnavailable(TtsUnavailableException ex) {
+        log.error("Speech engine problem: {}", ex.getMessage(), ex);
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(ApiError.of("The speech service is temporarily unavailable. Please try again later."));
+    }
+
     // Anything unexpected: log the details, but never show them to the user
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleOther(Exception ex) {
