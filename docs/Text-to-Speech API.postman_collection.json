@@ -77,6 +77,35 @@
       "response": []
     },
     {
+      "name": "TTS - rate limit",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Hello, welcome to our application.\",\r\n  \"language\": \"en-US\",\r\n  \"voice\": \"Sophia (Warm & Gentle)\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/tts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "TTS - empty text",
       "request": {
         "method": "POST",
@@ -228,7 +257,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"text\": \"Hello, welcome to our application.\",\r\n  \"language\": \"xx-XX\",\r\n  \"voice\": \"\"\r\n}",
+          "raw": "{\r\n  \"text\": \"Hello, welcome to our application.\",\r\n  \"language\": \"en-US\",\r\n  \"voice\": \"\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -315,7 +344,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"text\": \"Hello, welcome to our application.\",\r\n  \"language\": \"xx-XX\",\r\n  \"voice\": \"Sophia (Warm & Gentle)\"\r\n}",
+          "raw": "{\r\n  \"text\": \"Hello, welcome to our application.\",\r\n  \"language\": \"en-US\",\r\n  \"voice\": \"Sophia (Warm & Gentle)\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -332,6 +361,55 @@
           "path": [
             "api",
             "tts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TTS - not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Hello, welcome to our application.\",\r\n  \"language\": \"en-US\",\r\n  \"voice\": \"Sophia (Warm & Gentle)\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/nothing",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "nothing"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/nothing",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "nothing"
           ]
         }
       },
