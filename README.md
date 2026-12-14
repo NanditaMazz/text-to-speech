@@ -1,4 +1,4 @@
-\# Text-to-Speech Application
+# Text-to-Speech Application
 
 
 
@@ -6,7 +6,7 @@ A web application that converts written text into spoken audio. The user types o
 
 
 
-Built with \*\*React\*\* (frontend) and \*\*Java Spring Boot\*\* (backend). Speech is generated offline by \*\*eSpeak NG\*\*.
+Built with **React** (frontend) and **Java Spring Boot** (backend). Speech is generated offline by **eSpeak NG**.
 
 
 
@@ -15,29 +15,29 @@ Demo video: https://drive.google.com/file/d/14xZDyIVKIHb61W3yWXOGQal5l_d7DUAs/vi
 
 Presentation: docs/presentation.pptx
 
-\## Features
+## Features
 
 
 
-\- Text input with character count (max 500) and word count
+- Text input with character count (max 500) and word count
 
-\- 7 languages: English, Hindi, Gujarati, Marathi, Spanish, French, German
+- 7 languages: English, Hindi, Gujarati, Marathi, Spanish, French, German
 
-\- 2 voices per language, loaded from the backend
+- 2 voices per language, loaded from the backend
 
-\- Generate speech, play, pause, seek and adjust volume
+- Generate speech, play, pause, seek and adjust volume
 
-\- Download the generated audio (WAV)
+- Download the generated audio (WAV)
 
-\- Clear error messages: empty text, text too long, server unreachable, too many requests, speech engine unavailable
-
-
-
-\## Screenshots
+- Clear error messages: empty text, text too long, server unreachable, too many requests, speech engine unavailable
 
 
 
-!\[Main page](docs/screenshot-main.png)
+## Screenshots
+
+
+
+![Main page](docs/screenshot-main.png)
 
 
 
@@ -45,7 +45,7 @@ The original design sketch is in `docs/ui-blueprint.png`.
 
 
 
-\## How it works
+## How it works
 
 
 
@@ -61,13 +61,13 @@ Browser (React)  ->  Spring Boot  ->  eSpeak NG (local program)
 
 
 
-1\. The user enters text and picks a language and voice in the React page.
+1. The user enters text and picks a language and voice in the React page.
 
-2\. React sends `{text, language, voice}` to `POST /api/tts`.
+2. React sends `{text, language, voice}` to `POST /api/tts`.
 
-3\. Spring Boot validates the request, checks that the voice belongs to the language, and runs eSpeak NG.
+3. Spring Boot validates the request, checks that the voice belongs to the language, and runs eSpeak NG.
 
-4\. The backend returns the audio bytes. React turns them into a playable and downloadable file.
+4. The backend returns the audio bytes. React turns them into a playable and downloadable file.
 
 
 
@@ -75,7 +75,7 @@ The backend is needed because the browser must never run the speech engine or ho
 
 
 
-\## Tech stack
+## Tech stack
 
 
 
@@ -93,7 +93,7 @@ The backend is needed because the browser must never run the speech engine or ho
 
 
 
-\## Project structure
+## Project structure
 
 
 
@@ -131,21 +131,21 @@ text-to-speech/
 
 
 
-\## Requirements
+## Requirements
 
 
 
-\- Java 17
+- Java 17
 
-\- Node.js 18 or newer
+- Node.js 18 or newer
 
-\- eSpeak NG (https://github.com/espeak-ng/espeak-ng/releases)
+- eSpeak NG (https://github.com/espeak-ng/espeak-ng/releases)
 
-\- Git
+- Git
 
 
 
-On Windows, install eSpeak NG with its installer, then open a \*\*new\*\* terminal and check:
+On Windows, install eSpeak NG with its installer, then open a **new** terminal and check:
 
 
 
@@ -157,7 +157,7 @@ espeak-ng --version
 
 
 
-\## Run locally
+## Run locally
 
 
 
@@ -165,7 +165,7 @@ Use two terminals.
 
 
 
-\*\*Backend\*\* (port 8080):
+**Backend** (port 8080):
 
 
 
@@ -179,7 +179,7 @@ cd backend
 
 
 
-\*\*Frontend\*\* (port 5173):
+**Frontend** (port 5173):
 
 
 
@@ -211,11 +211,11 @@ tts.espeak-path=C:/Program Files/eSpeak NG/espeak-ng.exe
 
 
 
-\## API
+## API
 
 
 
-Full details are in \[docs/API.md](docs/API.md).
+Full details are in [docs/API.md](docs/API.md).
 
 
 
@@ -231,29 +231,29 @@ Full details are in \[docs/API.md](docs/API.md).
 
 
 
-\## Validation and security
+## Validation and security
 
 
 
-\- Text must not be empty or only spaces, and must be at most 500 characters
+- Text must not be empty or only spaces, and must be at most 500 characters
 
-\- Language must be supported, and the voice must belong to that language
+- Language must be supported, and the voice must belong to that language
 
-\- Requests must be JSON (`Content-Type: application/json`)
+- Requests must be JSON (`Content-Type: application/json`)
 
-\- Rate limit: 10 requests per minute per IP address on `/api/tts` (HTTP 429)
+- Rate limit: 10 requests per minute per IP address on `/api/tts` (HTTP 429)
 
-\- CORS allows only the frontend origin (`http://localhost:5173`)
+- CORS allows only the frontend origin (`http://localhost:5173`)
 
-\- The speech engine is started without a shell, and the voice setting comes from a fixed mapping, so user text cannot become a command
+- The speech engine is started without a shell, and the voice setting comes from a fixed mapping, so user text cannot become a command
 
-\- Generated audio is written to a temporary file that is deleted immediately
+- Generated audio is written to a temporary file that is deleted immediately
 
-\- Errors return a clean JSON message, with no stack traces or internal details
+- Errors return a clean JSON message, with no stack traces or internal details
 
 
 
-\## Error responses
+## Error responses
 
 
 
@@ -287,45 +287,45 @@ All errors use the same shape:
 
 
 
-\## Testing
+## Testing
 
 
 
-\- `docs/text-to-speech.postman\_collection.json` contains the success case and the error cases (empty text, too long, invalid language, wrong voice, broken JSON, wrong content type, wrong method, rate limit).
+- `docs/text-to-speech.postman_collection.json` contains the success case and the error cases (empty text, too long, invalid language, wrong voice, broken JSON, wrong content type, wrong method, rate limit).
 
-\- Browser checks: empty text, backend switched off, language change updating the voices, audio playback and download.
-
-
-
-\## Known limitations
+- Browser checks: empty text, backend switched off, language change updating the voices, audio playback and download.
 
 
 
-\- Voice quality is basic and robotic, because eSpeak NG builds speech from rules instead of recordings. The words are correct, but the voice is not natural.
-
-\- The two voices per language are a female-sounding and a male-sounding variant of the same engine voice.
-
-\- The rate limiter keeps its counters in memory, so they reset when the backend restarts.
-
-\- Not deployed: the backend needs eSpeak NG installed on its host.
+## Known limitations
 
 
 
-\## Possible next steps
+- Voice quality is basic and robotic, because eSpeak NG builds speech from rules instead of recordings. The words are correct, but the voice is not natural.
+
+- The two voices per language are a female-sounding and a male-sounding variant of the same engine voice.
+
+- The rate limiter keeps its counters in memory, so they reset when the backend restarts.
+
+- Not deployed: the backend needs eSpeak NG installed on its host.
 
 
 
-\- Add a clearer neural engine (for example Piper) as another `TtsClient` implementation. The `TtsClient` interface means the rest of the app would not change.
-
-\- Speaking speed and pitch controls
-
-\- Speech history and user accounts
-
-\- Deployment (frontend on a static host, backend in a Docker container that installs eSpeak NG)
+## Possible next steps
 
 
 
-\## Design note
+- Add a clearer neural engine (for example Piper) as another `TtsClient` implementation. The `TtsClient` interface means the rest of the app would not change.
+
+- Speaking speed and pitch controls
+
+- Speech history and user accounts
+
+- Deployment (frontend on a static host, backend in a Docker container that installs eSpeak NG)
+
+
+
+## Design note
 
 
 
@@ -333,7 +333,7 @@ The backend talks to the speech engine only through the `TtsClient` interface. D
 
 
 
-\## Licenses
+## Licenses
 
 
 
