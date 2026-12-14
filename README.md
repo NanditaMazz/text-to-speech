@@ -13,7 +13,7 @@ Built with \*\*React\*\* (frontend) and \*\*Java Spring Boot\*\* (backend). Spee
 Author: Nandita Majumdar
 Demo video: https://drive.google.com/file/d/14xZDyIVKIHb61W3yWXOGQal5l_d7DUAs/view?usp=drive_link
 
-
+Presentation: docs/presentation.pptx
 
 \## Features
 
